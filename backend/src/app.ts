@@ -2,6 +2,13 @@ import express from "express";
 import cors from "cors";
 import { env } from "./config/env";
 import authRoutes from "./routes/auth.routes";
+import courseRoutes from "./routes/course.routes";
+import moduleRoutes from "./routes/module.routes";
+import lessonRoutes from "./routes/lesson.routes";
+import progressRoutes from "./routes/progress.routes";
+import { myCourses } from "./controllers/enrollment.controller";
+import { authenticateUser } from "./middlewares/auth.middleware";
+import { authorizeRoles } from "./middlewares/role.middleware";
 import { notFound, errorHandler } from "./middlewares/error.middleware";
 
 export const app = express();
@@ -12,6 +19,11 @@ app.get("/api/health", (_req, res) =>
   res.json({ success: true, data: { status: "ok" } })
 );
 app.use("/api/auth", authRoutes);
+app.use("/api/courses", courseRoutes);
+app.use("/api/modules", moduleRoutes);
+app.use("/api/lessons", lessonRoutes);
+app.use("/api/progress", progressRoutes);
+app.get("/api/my-courses", authenticateUser, authorizeRoles("STUDENT"), myCourses);
 
 app.use(notFound);
 app.use(errorHandler);
