@@ -2,7 +2,7 @@
   "compilerOptions": {
     "target": "ES2022",
     "module": "CommonJS",
-    "moduleResolution": "node",
+    "moduleResolution": "node10",
     "rootDir": "src",
     "outDir": "dist",
     "esModuleInterop": true,
@@ -10,7 +10,8 @@
     "strict": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
-    "types": ["node", "jest"]
+    "ignoreDeprecations": "6.0",
+    "types": ["node"]
   },
-  "include": ["src", "tests"]
+  "include": ["src"]
 }

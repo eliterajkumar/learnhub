@@ -11,6 +11,7 @@ import quizRoutes from "./routes/quiz.routes";
 import certificateRoutes from "./routes/certificate.routes";
 import organizationRoutes from "./routes/organization.routes";
 import reportRoutes from "./routes/report.routes";
+import aiRoutes from "./routes/ai.routes";
 import { myCourses } from "./controllers/enrollment.controller";
 import { authenticateUser } from "./middlewares/auth.middleware";
 import { authorizeRoles } from "./middlewares/role.middleware";
@@ -33,6 +34,7 @@ app.use("/api/quizzes", quizRoutes);
 app.use("/api/certificates", certificateRoutes);
 app.use("/api/organizations", organizationRoutes);
 app.use("/api/reports", reportRoutes);
+app.use("/api/ai", aiRoutes);
 app.get("/api/my-courses", authenticateUser, authorizeRoles("STUDENT"), myCourses);
 
 app.use(notFound);
